@@ -1,9 +1,19 @@
 import type { NextConfig } from "next";
 
+// GitHub Pages 배포 시에만 정적 export + /portfolio 경로를 씁니다.
+// (Vercel 등 다른 곳에 배포할 때는 PAGES_BASE_PATH 없이 빌드하면 됩니다.)
+const pagesBasePath = process.env.PAGES_BASE_PATH;
+const isPagesExport = pagesBasePath !== undefined;
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // 정적 export는 Cache Components / Partial Prefetching을 지원하지 않습니다.
+  cacheComponents: !isPagesExport,
+  partialPrefetching: !isPagesExport,
+  ...(isPagesExport && {
+    output: "export",
+    basePath: pagesBasePath,
+    images: { unoptimized: true },
+  }),
   turbopack: {
     rules: {
       "*.css": {
