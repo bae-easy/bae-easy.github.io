@@ -6,7 +6,7 @@
 
 <br>
 
-## 구성
+## 🧭 구성
 
 | 섹션 | 내용 |
 |---|---|
@@ -16,13 +16,13 @@
 | Experience | 경력 · 교육 · 자격증 · 수상 |
 | Blog | 기술 블로그 [點點](https://waydd.tistory.com) |
 
-## 기술 스택
+## 🛠️ 기술 스택
 
 - **Framework** Next.js 16 (App Router) · React 19 · TypeScript
 - **Style** Tailwind CSS v4 · framer-motion
 - **Deploy** GitHub Actions → GitHub Pages (정적 export)
 
-## 폴더 구조
+## 📁 폴더 구조
 
 ```
 src/
@@ -34,19 +34,19 @@ src/
 └─ deploy-pages.yml
 ```
 
-## 내용 수정
+## ✏️ 내용 수정
 
 글, 프로젝트, 경력, 링크는 모두 `src/data/portfolio.ts` 한 파일에 있습니다.
 이 파일만 고쳐서 `main`에 push하면 자동으로 다시 배포됩니다.
 
-## 로컬 실행
+## 💻 로컬 실행
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
 ```
 
-## 배포
+## 🚀 배포
 
 `main` 브랜치에 push하면 GitHub Actions(`deploy-pages.yml`)가 정적 사이트로 빌드해 GitHub Pages에 올립니다.
 
